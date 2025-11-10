@@ -1,11 +1,13 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Eye, EyeOff } from 'lucide-react'
 
 const Signup = () => {
   const [name, setName] = useState<string>('')
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
   const [errorMessage, setErrorMessage] = useState<string>('')
+  const [showPassword, setShowPassword] = useState<boolean>(false)
 
   const navigate = useNavigate()
 
@@ -24,13 +26,17 @@ const Signup = () => {
       email === 'damilolajoshua2021@gmail.com' &&
       password === 'dammy123'
     ) {
-      alert('Signin Successful!')
       navigate('/dashboard')
+      alert('Signin Successful!')
       console.log({ name, email, password })
       setErrorMessage('') // clear error if login is successful
     } else {
       setErrorMessage('Invalid credentials, please try again.')
     }
+  }
+
+  const handleTogglePassword = () => {
+    setShowPassword( prev => !prev )
   }
 
   return (
@@ -74,19 +80,29 @@ const Signup = () => {
         </div>
 
         {/* Password */}
-        <div className="flex flex-col">
+        <div className="flex flex-col relative">
           <label htmlFor="password" className="text-lg font-medium text-gray-700 mb-1">
             Password
           </label>
           <input
             id="password"
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             name="password"
             placeholder="At least 6 characters"
             className="h-12 px-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 transition"
             onChange={handleChange}
             value={password}
           />
+
+          {
+            showPassword ? (
+              <Eye size={20} color='gray' className='absolute translate-x-[30rem] translate-y-12 cursor-pointer'
+              onClick={ handleTogglePassword } />
+            ) : (
+              <EyeOff size={20} color='gray' className='absolute translate-x-[30rem] translate-y-12 cursor-pointer'
+              onClick={ handleTogglePassword } />
+            )
+          }
         </div>
 
         {/* Error message */}
