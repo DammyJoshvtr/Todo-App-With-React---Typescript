@@ -1,15 +1,19 @@
 import React from 'react'
-import Hero from './components/Hero'
 import Signup from './components/Signup'
+import { createRoutesFromElements, createBrowserRouter, Route, RouterProvider } from 'react-router-dom'
+import MainLayout from './layouts/MainLayout'
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route path='/' element={<MainLayout />} >
+      <Route index element={<Signup />} />
+    </Route>
+  )
+)
 
 const App = () => {
   return (
-    <section className='w-full'>
-      <Hero />
-      <div className='flex justify-center h-screen bg-gray-100'>
-        <Signup />
-      </div>
-    </section>
+    <RouterProvider router={router} />
   )
 }
 

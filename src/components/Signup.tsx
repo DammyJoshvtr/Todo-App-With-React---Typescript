@@ -1,13 +1,16 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const Signup = () => {
   const [name, setName] = useState<string>('')
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
+  const [errorMessage, setErrorMessage] = useState<string>('')
+
+  const navigate = useNavigate()
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
-
     if (name === 'name') setName(value)
     if (name === 'email') setEmail(value)
     if (name === 'password') setPassword(value)
@@ -15,7 +18,19 @@ const Signup = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log({ name, email, password })
+
+    if (
+      name === 'Joshua Damilola' &&
+      email === 'damilolajoshua2021@gmail.com' &&
+      password === 'dammy123'
+    ) {
+      alert('Signin Successful!')
+      navigate('/dashboard')
+      console.log({ name, email, password })
+      setErrorMessage('') // clear error if login is successful
+    } else {
+      setErrorMessage('Invalid credentials, please try again.')
+    }
   }
 
   return (
@@ -73,6 +88,13 @@ const Signup = () => {
             value={password}
           />
         </div>
+
+        {/* Error message */}
+        {errorMessage && (
+          <div className="w-full bg-red-100 text-red-600 py-2 px-4 rounded-lg text-center">
+            {errorMessage}
+          </div>
+        )}
 
         {/* Submit */}
         <button
